@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DevExpress + Knockout + OData App</title>
+
+    <link rel="stylesheet" href="https://cdn3.devexpress.com/jslib/23.2.5/css/dx.light.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js"></script>
+    <script src="https://cdn3.devexpress.com/jslib/23.2.5/js/dx.all.js"></script>
+</head>
+<body style="padding: 30px; font-family: Arial, sans-serif;">
+    <div data-bind="dxButton: {
+    text:'Add Customer',
+    onClick: showAddCustomerPopup}"></div>
+
+    <!--<h3 data-bind="text: popupVisible"></h3>-->
+
+    <h2>Enterprise Dashboard Workspace</h2>
+    <hr />
+
+    <div style="margin-bottom: 25px; max-width: 400px;">
+        <label><strong>Select a Primary Customer:</strong></label>
+        <div data-bind="dxSelectBox: dropdownConfiguration"></div>
+        <p style="margin-top: 5px;">Tracked Knockout ID Observable: <strong data-bind="text: targetedCustomerId"></strong></p>
+    </div>
+
+    <div>
+        <label><strong>Complete Registry Database View:</strong></label>
+        <div data-bind="dxDataGrid: gridConfiguration"></div>
+    </div>
+
+    <!--<div data-bind="dxPopup: popupOptions">-->
+    <!--<div data-options="dxTemplate:{name:'content'}">-->
+    <!--<div style="padding:20px">
+
+        <label>Name</label>
+
+        <div data-bind="dxTextBox:{
+            value: customerName
+        }"></div>
+
+        <br />
+
+        <label>Email</label>
+
+        <div data-bind="dxTextBox:{
+            value: customerEmail
+        }"></div>
+
+        <br />
+
+        <label>Address</label>
+
+        <div data-bind="dxTextBox:{
+            value: customerAddress
+        }"></div>
+
+        <br />
+
+        <div data-bind="dxButton:{
+            text:'Submit',
+            type:'success',
+            onClick:addCustomer
+        }"></div>
+
+    </div>-->
+    <!--</div>-->
+    <!--</div>-->
+
+    <div data-bind="dxPopup: popupOptions">
+
+        <div>
+            <h3>Add Customer</h3>
+
+            <label>Name</label>
+
+            <div data-bind="dxTextBox:{
+             value: customerName
+         }"></div>
+
+            <br />
+
+            <label>Email</label>
+
+            <div data-bind="dxTextBox:{
+             value: customerEmail
+         }"></div>
+
+            <br />
+
+            <label>Address</label>
+
+            <div data-bind="dxTextBox:{
+             value: customerAddress
+         }"></div>
+
+            <br />
+
+            <label>Departments</label>
+
+            <div data-bind="dxTagBox: {
+            dataSource: departments,
+            valueExpr: 'id',
+            displayExpr: 'name',
+            value: selectedDepartments,
+            searchEnabled: true,
+            showSelectionControls: true,
+            placeholder: 'Select Departments'
+            }">
+            </div>
+            <br />
+
+            <div data-bind="dxButton:{
+             text:'Submit',
+             type:'success',
+             onClick:addCustomer,
+             disabled: !isFormValid()
+         }"></div>
+
+            <!--<div data-bind="dxButton:{
+        text:'Cancel',
+        onClick:Cancel
+    }"></div>-->
+        </div>
+
+    </div>
+
+    <script src="app-mvvm.js"></script>
+</body>
+</html>

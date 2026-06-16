@@ -1,0 +1,6 @@
+@Odata_Implementation_HostAddress = http://localhost:5181
+
+GET {{Odata_Implementation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
